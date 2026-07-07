@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BITIK Smart Converter V13 (Mobile)</title>
+<style>
+    /* МАК ЖҮЙЕСІНЕ АРНАЛҒАН ЖЕКЕ ҚАРІП ШАҚЫРУ */
+    @font-face {
+        font-family: 'BitikCustomFont';
+        src: url('tote.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    /* НЕГІЗГІ ДИЗАЙН */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 1200px;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        padding: 40px;
+        position: relative;
+        transition: all 0.3s ease;
+        border-top: 5px solid #2980b9;
+        box-sizing: border-box;
+    }
+
+    .header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 20px;
+    }
+
+    h1 {
+        margin: 0;
+        color: #2c3e50;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .logo-icon {
+        color: #2980b9;
+        margin-right: 10px;
+    }
+
+    .lang-switch {
+        background-color: #ecf0f1;
+        color: #2c3e50;
+        border: 2px solid #bdc3c7;
+        padding: 10px 25px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .lang-switch:hover { background-color: #2c3e50; color: white; border-color: #2c3e50; }
+
+    .workspace {
+        display: flex;
+        gap: 30px;
+    }
+
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #7f8c8d;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    textarea {
+        width: 100%;
+        height: 500px;
+        padding: 20px;
+        border: 2px solid #ecf0f1;
+        border-radius: 12px;
+        font-size: 24px;
+        resize: vertical;
+        box-sizing: border-box;
+        transition: 0.3s;
+        line-height: 1.6;
+        background-color: #fafafa;
+    }
+    textarea:focus { 
+        border-color: #3498db; 
+        outline: none; 
+        background-color: #fff;
+        box-shadow: 0 0 15px rgba(52, 152, 219, 0.15); 
+    }
+
+    .tote-font {
+        font-family: 'BitikCustomFont', "KazakhSoft", "Kazakh Soft", "KZ_Bokter", "KZ Bokter", "UKIJ Tuz", "Kefa", "Geeza Pro", sans-serif !important;
+    }
+    #toteText { direction: rtl; } 
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    button.action-btn {
+        padding: 15px 40px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        transition: all 0.2s;
+    }
+    button.action-btn:active { transform: scale(0.97); }
+
+    .btn-blue { background: linear-gradient(135deg, #2980b9, #3498db); }
+    .btn-green { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+    .btn-red { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+    .footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 14px;
+        color: #95a5a6;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 20px;
+        font-weight: 500;
+    }
+    
+    .ui-tote { direction: rtl; }
+    .ui-tote h1, .ui-tote button, .ui-tote label, .ui-tote .lang-switch, .ui-tote .footer {
+        font-family: 'BitikCustomFont', "KazakhSoft", "Kazakh Soft", "KZ_Bokter", "UKIJ Tuz", sans-serif !important;
+    }
+    .ui-tote h1 { font-size: 40px; } 
+    .ui-tote label { font-size: 26px; }
+    .ui-tote button.action-btn { font-size: 22px; }
+    .ui-tote .lang-switch { font-size: 20px; }
+    .ui-tote .footer { font-size: 18px; }
+    .ui-tote #cyrillicText { direction: ltr !important; text-align: left; }
+
+    /* =========================================
+       МОБИЛЬДІ ТЕЛЕФОНҒА АРНАЛҒАН БЕЙІМДЕУ (CSS)
+       ========================================= */
+    @media (max-width: 768px) {
+        body { padding: 10px; }
+        .main-card { padding: 20px 15px; border-radius: 15px; }
+        
+        .header-bar { 
+            flex-direction: column; 
+            gap: 15px; 
+            text-align: center; 
+        }
+        h1 { font-size: 24px; }
+        .ui-tote h1 { font-size: 32px; }
+        
+        .lang-switch { width: 100%; box-sizing: border-box; }
+
+        .workspace { flex-direction: column; gap: 15px; }
+        
+        textarea { 
+            height: 220px; /* Телефондағы биіктігі */
+            font-size: 20px; 
+            padding: 15px; 
+        }
+        
+        .controls { 
+            flex-direction: column; /* Батырмаларды тігінен тізу */
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        
+        button.action-btn { 
+            width: 100%; /* Батырмалар экранды толық алады */
+            padding: 16px; 
+            font-size: 18px; 
+        }
+        .ui-tote button.action-btn { font-size: 22px; }
+        
+        .footer { margin-top: 30px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="main-card" id="mainCard">
+    <div class="header-bar">
+        <h1 id="appTitle"><span class="logo-icon">♦</span> BITIK: Smart Converter</h1>
+        <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">Төтеше интерфейс</button>
+    </div>
+
+    <div class="workspace">
+        <div class="column">
+            <label id="lblTote" class="tote-font">Төте жазу (KazakhSoft)</label>
+            <textarea id="toteText" class="tote-font" placeholder="..."></textarea>
+        </div>
+        <div class="column">
+            <label id="lblCyrillic">Кирилл жазуы</label>
+            <textarea id="cyrillicText" placeholder="..."></textarea>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="btnToCyrillic" class="action-btn btn-blue" onclick="toteToCyrillic()">Төтеден → Кириллге ▶</button>
+        <button id="btnToTote" class="action-btn btn-green" onclick="cyrillicToTote()">◀ Кириллден ← Төтеге</button>
+        <button id="btnClear" class="action-btn btn-red" onclick="clearAll()">Тазалау</button>
+    </div>
+
+    <div class="footer">
+        <span id="footerText">Дайындаған:</span> 
+        <span id="studioName" style="color:#2980b9; font-weight:bold;">Network Consulting Studio</span>
+    </div>
+</div>
+
+<script>
+    let isToteUI = false;
+
+    const uiData = {
+        cyrillic: {
+            title: "♦ BITIK Converter",
+            langBtn: "توتە جازۋعا اۋىستىرۋ (Tote)",
+            lblTote: "Төте жазу (KazakhSoft)",
+            lblCyrillic: "Кирилл жазуы",
+            btnToCyr: "Төтеден → Кириллге ▼", /* Телефонда төмен қарайтындай етіп көрсеткіш өзгерді */
+            btnToTote: "▲ Кириллден ← Төтеге",
+            btnClear: "Тазалау",
+            footerText: "Дайындаған:",
+            studioName: "Network Consulting Studio"
+        },
+        tote: {
+            title: "♦ بىتىك: جۇيەسى",
+            langBtn: "Кириллшеге ауыстыру",
+            lblTote: "توتە جازۋ (KazakhSoft)",
+            lblCyrillic: "كيريلل جازۋى",
+            btnToCyr: "توتەدەن → كيريللگە ▼",
+            btnToTote: "▲ كيريللدەن ← توتەگە",
+            btnClear: "تازالاۋ",
+            footerText: "دايىنداعان:",
+            studioName: "جەلىلىك كەڭەس بەرۋ ستۋدياسى"
+        }
+    };
+
+    function toggleLanguage() {
+        isToteUI = !isToteUI;
+        const data = isToteUI ? uiData.tote : uiData.cyrillic;
+        const card = document.getElementById("mainCard");
+
+        document.getElementById("appTitle").innerHTML = `<span class="logo-icon">♦</span> ${data.title}`;
+        document.getElementById("langBtn").innerText = data.langBtn;
+        document.getElementById("lblTote").innerText = data.lblTote;
+        document.getElementById("lblCyrillic").innerText = data.lblCyrillic;
+        document.getElementById("btnToCyrillic").innerText = data.btnToCyr;
+        document.getElementById("btnToTote").innerText = data.btnToTote;
+        document.getElementById("btnClear").innerText = data.btnClear;
+        document.getElementById("footerText").innerText = data.footerText;
+        document.getElementById("studioName").innerText = data.studioName;
+
+        if (isToteUI) {
+            card.classList.add("ui-tote");
+        } else {
+            card.classList.remove("ui-tote");
+        }
+    }
+
+    // --- ТӨТЕДЕН КИРИЛЛГЕ ---
+    function toteToCyrillic() {
+        let text = document.getElementById("toteText").value;
+        let result = "";
+
+        const mapConsonants = {
+            'ب': 'б', 'پ': 'п', 'ت': 'т', 'ج': 'ж', 'ح': 'х', 'خ': 'х',
+            'د': 'д', 'ر': 'р', 'ز': 'з', 'س': 'с', 'ش': 'ш', 'ع': 'ғ', 'غ': 'ғ',
+            'ف': 'ф', 'ق': 'қ', 'ك': 'к', 'گ': 'г', 'ل': 'л', 'م': 'м',
+            'ن': 'н', 'ڭ': 'ң', 'ە': 'е', 'ھ': 'һ', 'چ': 'ч', 'ۆ': 'в',
+            'ي': 'й', 'ۋ': 'у', 'ـ': ''
+        };
+
+        const processWord = (word) => {
+            let res = "";
+            for (let i = 0; i < word.length; i++) {
+                let char = word[i];
+                if (char === 'ٴ' || char === 'ء') continue; 
+
+                if (['ا', 'و', 'ۇ', 'ى'].includes(char)) {
+                    let isSoft = false;
+                    let left = i - 1;
+                    let right = i + 1;
+                    let found = false;
+
+                    while (left >= 0 || right < word.length) {
+                        if (left >= 0) {
+                            let c = word[left];
+                            if (['ٴ', 'ء', 'ك', 'گ', 'ە'].includes(c)) { isSoft = true; found = true; break; }
+                            if (['ق', 'ع', 'غ', 'ح', 'خ'].includes(c)) { isSoft = false; found = true; break; }
+                            left--;
+                        }
+                        if (right < word.length) {
+                            let c = word[right];
+                            if (['ٴ', 'ء', 'ك', 'گ', 'ە'].includes(c)) { isSoft = true; found = true; break; }
+                            if (['ق', 'ع', 'غ', 'ح', 'خ'].includes(c)) { isSoft = false; found = true; break; }
+                            right++;
+                        }
+                    }
+
+                    if (!found) {
+                        if (word.includes('ٴ') || word.includes('ء') || word.includes('ك') || word.includes('گ') || word.includes('ە')) {
+                            isSoft = true;
+                        }
+                    }
+
+                    if (char === 'ا') res += isSoft ? 'ә' : 'а';
+                    else if (char === 'و') res += isSoft ? 'ө' : 'о';
+                    else if (char === 'ۇ') res += isSoft ? 'ү' : 'ұ';
+                    else if (char === 'ى') res += isSoft ? 'і' : 'ы';
+                }
+                else if (mapConsonants[char] !== undefined) {
+                    res += mapConsonants[char];
+                }
+                else {
+                    res += char;
+                }
+            }
+            return res;
+        };
+
+        let tokens = text.match(/[\u0600-\u06FFٴء]+|[^ \u0600-\u06FFٴء]+|\s+/g);
+        if (tokens) {
+            for (let token of tokens) {
+                if (/[\u0600-\u06FFٴء]/.test(token[0])) {
+                    result += processWord(token);
+                } else {
+                    result += token.replace(/،/g, ',').replace(/؟/g, '?');
+                }
+            }
+        } else {
+            result = text;
+        }
+
+        document.getElementById("cyrillicText").value = result;
+    }
+
+    // --- КИРИЛЛДЕН ТӨТЕГЕ ---
+    function cyrillicToTote() {
+        let text = document.getElementById("cyrillicText").value.toLowerCase();
+        let lines = text.split('\n');
+        let finalOutput = [];
+
+        const cyrillicMap = {
+            'а': 'ا', 'б': 'ب', 'п': 'پ', 'т': 'ت', 'ж': 'ج', 'х': 'ح',
+            'д': 'د', 'р': 'ر', 'з': 'ز', 'с': 'س', 'ш': 'ش', 'ғ': 'ع',
+            'ф': 'ف', 'қ': 'ق', 'к': 'ك', 'г': 'گ', 'л': 'ل', 'м': 'م',
+            'н': 'ن', 'ڭ': 'ڭ', 'е': 'ە', 'һ': 'ھ', 'ч': 'چ', 'в': 'ۆ',
+            'й': 'ي', 'ы': 'ى', 'у': 'ۋ', 'ұ': 'ۇ', 'ү': 'ۇ', 'і': 'ى', 
+            'ә': 'ا', 'ө': 'و', 'о': 'و', 'э': 'ە', 'ю': 'يۋ', 'я': 'يا',
+            'щ': 'شش', 'ц': 'تس', 'и': 'ي', 'ь': '', 'ъ': '',
+            ',': '،', '?': '؟'
+        };
+
+        const softVowels = ['ә', 'ө', 'ү', 'і', 'е', 'э']; 
+        const softConsonants = ['к', 'г', 'е']; 
+
+        for (let line of lines) {
+            let words = line.split(' ');
+            let convertedLine = [];
+
+            for (let word of words) {
+                if (word.length === 0) { convertedLine.push(""); continue; }
+
+                let isSoft = false;
+                for (let char of word) { if (softVowels.includes(char)) { isSoft = true; break; } }
+
+                let hasSoftSignCheck = false;
+                for (let char of word) { if (softConsonants.includes(char)) { hasSoftSignCheck = true; break; } }
+
+                let convertedWord = "";
+                if (isSoft && !hasSoftSignCheck) { convertedWord += "ٴ"; }
+
+                for (let i = 0; i < word.length; i++) {
+                    let char = word[i];
+                    if (char === 'ә') { convertedWord += 'ا'; }
+                    else if (cyrillicMap[char] !== undefined) { convertedWord += cyrillicMap[char]; }
+                    else { convertedWord += char; }
+                }
+                convertedLine.push(convertedWord);
+            }
+            finalOutput.push(convertedLine.join(' '));
+        }
+        document.getElementById("toteText").value = finalOutput.join('\n');
+    }
+
+    function clearAll() {
+        document.getElementById("toteText").value = "";
+        document.getElementById("cyrillicText").value = "";
+    }
+</script>
+
+</body>
+</html>
